@@ -25,6 +25,7 @@ main(int argc, char **argv) {
     }
     string_len = strlen32(string);
     fifo_len = strlen32(fifo);
+    (void)fifo_len;
 
     if (DEBUGGING) {
         fmt_printf("string=%.*s=\n", string_len, string);
