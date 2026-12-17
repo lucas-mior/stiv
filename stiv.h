@@ -22,8 +22,7 @@ enum StivFifoAction {
     STIV_FIFO_RESUME,
 };
 
-int32 stiv_fifo_send(enum StivFifoAction action, struct timespec started,
-                     char *message, int32 message_len);
+int32 stiv_fifo_send(enum StivFifoAction, struct timespec, char *, int32);
 
 #define UEBERZUG_CLEAR "{\"action\": \"remove\", \"identifier\": \"preview\"}\n"
 
