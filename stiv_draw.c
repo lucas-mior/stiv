@@ -104,6 +104,7 @@ stiv_fullpath_resolve(void) {
         err = errno;
         return -err;
     }
+
     resolved_path_len = strlen32(resolved_path);
     image.fullpath = xmemdup(resolved_path, resolved_path_len + 1);
     image.fullpath_len = resolved_path_len;
@@ -129,6 +130,7 @@ stiv_cache_image(void) {
         error("Invalid scaled image height: %g\n", new_height);
         return -ERANGE;
     }
+
     new_height_int = (int32)new_height;
 
     imlib_context_set_anti_alias(1);
