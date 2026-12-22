@@ -38,6 +38,7 @@ stiv_fifo_send(enum StivFifoAction action,
     if (lock_fd < 0) {
         return -errno;
     }
+
     while (flock(lock_fd, LOCK_EX) < 0) {
         if (errno != EINTR) {
             err = errno;
