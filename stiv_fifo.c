@@ -28,10 +28,12 @@ stiv_fifo_send(enum StivFifoAction action,
     if ((fifo == NULL) || (fifo[0] == '\0')) {
         return -ENOENT;
     }
+
     path_len = SNPRINTF(lock_path, "%s.lock", fifo);
     if ((path_len < 0) || (path_len >= (int32)SIZEOF(lock_path))) {
         return -ENAMETOOLONG;
     }
+
     lock_fd = open(lock_path, O_RDWR | O_CREAT | O_CLOEXEC, 0600);
     if (lock_fd < 0) {
         return -errno;
