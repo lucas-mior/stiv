@@ -188,6 +188,9 @@ main(int argc, char **argv) {
     char *stiv_backend_env;
     bool caching = false;
     int32 cache_img;
+    int32 status;
+    int32 command_status;
+    int32 resolve_status;
     enum StivBackend stiv_backend = STIV_BACKEND_UEBERZUG;
     struct timespec started;
 
@@ -438,7 +441,6 @@ main(int argc, char **argv) {
     case STIV_BACKEND_UEBERZUG:
         do {
             String message = {0};
-            int32 status;
 
             if (image.fullpath == NULL) {
                 if ((status = stiv_fullpath_resolve()) < 0) {
@@ -473,10 +475,9 @@ main(int argc, char **argv) {
     case STIV_BACKEND_CHAFA:
         do {
             Command command = {0};
-            int32 command_status;
 
             if (image.fullpath == NULL) {
-                int32 resolve_status = stiv_fullpath_resolve();
+                resolve_status = stiv_fullpath_resolve();
 
                 if (resolve_status < 0) {
                     error("Error getting realpath of %s: %s\n",
