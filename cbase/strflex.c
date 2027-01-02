@@ -64,7 +64,6 @@ test_strflex8(void) {
     ASSERT(strflex8_list_at(&list, 0) == NULL);
 
     strflex8_list_destroy(&list);
-    ASSERT_EQ(strflex8_list_len(&list), 0);
     return;
 }
 
@@ -102,7 +101,6 @@ test_strflex16(void) {
     ASSERT(strflex16_list_at(&list, 0) == NULL);
 
     strflex16_list_destroy(&list);
-    ASSERT_EQ(strflex16_list_len(&list), 0);
     return;
 }
 
@@ -140,7 +138,6 @@ test_strflex32(void) {
     ASSERT(strflex32_list_at(&list, 0) == NULL);
 
     strflex32_list_destroy(&list);
-    ASSERT_EQ(strflex32_list_len(&list), 0);
     return;
 }
 

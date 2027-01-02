@@ -28,6 +28,9 @@ For non-formatting coding guidelines, see `c-guidelines.md`.
      helper called only once is permitted at a call site indented five
      levels or more (see `STYLE-STATIC-ONCE` in `c-guidelines.md`).
 
+- Leave an empty line before a goto label unless the preceding line contains
+  only a closing brace (`}`) and optional whitespace.
+
 ## Operators
 - Space or newline (if at end of line) is mandatory after comma.
 - Space is mandatory around all assignment operators (`=`, `*=`, `+=`, etc).
